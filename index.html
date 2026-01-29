@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 8 Global Success 10 - Master Full Version</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #e67e22; --primary-dark: #d35400; --bg: #fdfaf6; --text: #2c3e50; --success: #27ae60; --error: #e74c3c; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; background: var(--bg); overflow: hidden; }
+        .sidebar { width: 330px; background: white; border-right: 1px solid #ddd; display: flex; flex-direction: column; flex-shrink: 0; box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
+        .brand { padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: 800; text-align: center; }
+        .nav-scroll { flex: 1; overflow-y: auto; }
+        .nav-item { padding: 14px 20px; cursor: pointer; border-bottom: 1px solid #f8f9fa; font-weight: 600; color: #7f8c8d; font-size: 0.9rem; }
+        .nav-item.active { background: #ffeeda; color: var(--primary-dark); border-left: 5px solid var(--primary); }
+        .main { flex: 1; overflow-y: auto; padding: 40px; scroll-behavior: smooth; }
+        .transcript-box { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 30px; border: 1px solid #e1e1e1; }
+        .ts-header { background: #fff9f2; padding: 15px 20px; font-weight: 700; border-bottom: 1px solid #e1e1e1; display: flex; justify-content: space-between; align-items: center; }
+        .ts-body { padding: 25px; line-height: 1.8; font-size: 1.05rem; }
+        .line { margin-bottom: 12px; padding: 10px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .line:hover { background: #fffcf9; border-left: 4px solid #3498db; }
+        .line.speaking { background: #ffeeda; border-left: 4px solid var(--primary); }
+        .vi-trans { display: block; font-size: 0.9rem; color: #7f8c8d; font-style: italic; display: none; margin-top: 5px; border-top: 1px dashed #eee; padding-top: 5px; }
+        .show-trans .vi-trans { display: block; }
+        .card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 1px solid #e1e1e1; }
+        .question-row { margin-bottom: 15px; padding: 15px; background: #fcfcfc; border-radius: 10px; border: 1px solid #eee; }
+        .question-row.correct { border-left: 5px solid var(--success); background: #eafaf1; }
+        .question-row.wrong { border-left: 5px solid var(--error); background: #fdedec; }
+        select { width: 100%; padding: 12px; border-radius: 8px; margin-top: 8px; border: 1px solid #bdc3c7; }
+        .action-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; background: var(--primary); color: white; margin-top: 10px; transition: 0.2s; }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">UNIT 8: NEW WAYS TO LEARN</div>
+    <div class="nav-scroll" id="navList"></div>
+    <div style="padding: 15px; border-top: 1px solid #eee; background: #f9f9f9;">
+        <button class="action-btn" onclick="toggleTranslation()"><i class="fas fa-language"></i> Hiện/Ẩn Dịch Việt</button>
+        <button class="action-btn" style="background:#3498db" onclick="checkAll()"><i class="fas fa-check"></i> Chấm Điểm Toàn Bộ</button>
+    </div>
+</aside>
+
+<main class="main" id="mainArea"></main>
+
+<script>
+const unit8FullData = [
+    {
+        id: "getting_started",
+        title: "I. Getting Started - New learning activities",
+        dialogue: [
+            { c: "Long", en: "Hi, Nick. What are you doing?", vi: "Chào Nick. Bạn đang làm gì đấy?" },
+            { c: "Nick", en: "I'm watching the video that my geography teacher uploaded on Eclass.", vi: "Tớ đang xem video mà giáo viên địa lý của tớ tải lên Eclass." },
+            { c: "Long", en: "Really? What is it about?", vi: "Thật sao? Nó về chủ đề gì vậy?" },
+            { c: "Nick", en: "It's about global warming. My teacher asked us to watch the video and find more information about this topic.", vi: "Về sự nóng lên toàn cầu. Giáo viên yêu cầu bọn tớ xem và tìm thêm thông tin." },
+            { c: "Long", en: "So, is watching the video part of your homework?", vi: "Vậy xem video là một phần bài tập về nhà à?" },
+            { c: "Nick", en: "Yes, then next week, we'll work in groups and discuss the topic in class.", vi: "Đúng vậy, tuần tới bọn tớ sẽ làm việc nhóm và thảo luận trên lớp." },
+            { c: "Long", en: "Sounds interesting. You can watch the video many times and also search for more information at home.", vi: "Nghe thú vị đấy. Cậu có thể xem nhiều lần và tìm thêm thông tin ở nhà." },
+            { c: "Nick", en: "You're right. I'm not good at taking notes in class, you know. So I prefer this way of learning. It gives me a chance to discuss with my classmates, who may have original ideas on the topic.", vi: "Tớ không giỏi ghi chép. Cách học này cho tớ cơ hội thảo luận với các bạn, những người có ý tưởng độc đáo." },
+            { c: "Long", en: "Does your teacher often ask you to prepare materials at home and discuss in class, Nick?", vi: "Giáo viên có hay yêu cầu cậu chuẩn bị tài liệu ở nhà và thảo luận trên lớp không?" },
+            { c: "Nick", en: "Yes, she does. We're doing a lot of projects that help us understand the lessons better. This way of studying, which gives us more control over our own learning, is quite useful.", vi: "Có chứ. Bọn tớ đang làm nhiều dự án để hiểu bài hơn. Cách học này giúp bọn tớ tự chủ hơn, rất hữu ích." },
+            { c: "Long", en: "You're lucky. My teachers use very traditional methods of teaching at my school. I wish I could try these new learning activities.", vi: "Cậu thật may mắn. Ở trường tớ giáo viên vẫn dạy theo cách truyền thống. Tớ ước mình có thể thử các hoạt động mới này." }
+        ],
+        exercises: [
+            { title: "Ex 2. True (T) or False (F)", qs: [
+                { q: "1. Nick is preparing for his next geography class.", a: "T", opts: ["T", "F"] },
+                { q: "2. Nick's note taking skills are quite good.", a: "F", opts: ["T", "F"] },
+                { q: "3. Nick's class is working on many projects now.", a: "F", opts: ["T", "F"] }
+            ]},
+            { title: "Ex 4. Complete with ONE word", qs: [
+                { q: "1. Nick is watching the video ______ his geography teacher uploaded on Eclass.", a: "that", opts: ["that", "who", "whose"] },
+                { q: "2. This way of learning gives him a chance to ______ with his classmates.", a: "discuss", opts: ["discuss", "talk", "work"] },
+                { q: "3. They are doing a lot of projects ______ help them understand the lessons better.", a: "which", opts: ["which", "that", "whose"] },
+                { q: "4. That way of studying, ______ gives them more control over their own learning, is quite useful.", a: "which", opts: ["which", "who", "that"] }
+            ]}
+        ]
+    },
+    {
+        id: "language",
+        title: "II. Language: Pronunciation & Vocabulary",
+        dialogue: [
+            { c: "Rule", en: "Sentence stress is the emphasis on certain words in a sentence. Content words: main verbs, nouns, adjectives, adverbs.", vi: "Trọng âm câu: Nhấn mạnh vào từ nội dung như động từ chính, danh từ, tính từ, trạng từ." }
+        ],
+        exercises: [
+            { title: "Ex 1. Match words with their meanings", qs: [
+                { q: "1. face-to-face (adj)", a: "close together and facing each other", opts: ["close together and facing each other", "an intended plan", "happens on the Internet"] },
+                { q: "2. prepare (for) (v)", a: "to make things ready to be used", opts: ["to make things ready to be used", "an intended plan", "facing each other"] },
+                { q: "3. strategy (n)", a: "an intended plan to achieve a specific purpose", opts: ["an intended plan to achieve a specific purpose", "facing each other", "happens on the Internet"] },
+                { q: "4. online learning (n)", a: "a way of learning that happens on the Internet", opts: ["a way of learning that happens on the Internet", "ready to be used", "combines online with traditional"] },
+                { q: "5. blended learning (n)", a: "a way of learning that combines online materials with traditional classroom methods", opts: ["a way of learning that combines online materials with traditional classroom methods", "an intended plan", "ready to be used"] }
+            ]},
+            { title: "Ex 2. Complete sentences", qs: [
+                { q: "1. ______ learning allows us to communicate with teachers immediately.", a: "Face-to-face", opts: ["Face-to-face", "Blended", "Online"] },
+                { q: "2. One benefit of ______ is that you can learn anytime and anywhere.", a: "online learning", opts: ["online learning", "blended", "strategy"] },
+                { q: "3. Our teachers always encourage us to ______ lessons before class.", a: "prepare", opts: ["prepare", "upload", "discuss"] },
+                { q: "4. You need a specific ______ to improve your English speaking skills.", a: "strategy", opts: ["strategy", "connection", "method"] },
+                { q: "5. ______ combines online videos with traditional classroom methods.", a: "Blended learning", opts: ["Blended learning", "Face-to-face", "Teamwork"] }
+            ]}
+        ]
+    },
+    {
+        id: "reading",
+        title: "III. Reading: Ways of Learning",
+        dialogue: [
+            { c: "Kim", en: "I think face-to-face learning is better than online learning because I can communicate with teachers and other classmates immediately and directly when I have questions. In class, I can work in groups and discuss with friends. This helps me understand the lessons better. When I have a problem, I can ask for answers or help immediately. I can't do this in online classes. I have to email my teachers and wait for their reply. Learning in a traditional classroom also has fewer distractions than learning online. My teachers have many strategies to keep us focused on the lessons. I really enjoy my lessons and learn a lot.", vi: "Kim: Tớ thấy học trực tiếp tốt hơn vì trao đổi được ngay lập tức. Trong lớp có thể làm việc nhóm, thảo luận. Học truyền thống ít xao nhãng hơn, giáo viên có nhiều mẹo giúp bọn tớ tập trung..." },
+            { c: "Laura", en: "I think online learning has more advantages than disadvantages. My school is trying to change from face-to-face to blended learning, so sometimes we have online classes. I don't have to go to school, but I don't feel I'm missing any lessons by taking online classes. Furthermore, I think I learn online as much as I learn in a traditional class. I can't talk to my teacher and classmates, but I can email them at any time. I also have an online discussion board where I can exchange comments and ideas about my projects with my classmates. The only disadvantage is I really need to have a fast Internet connection.", vi: "Laura: Tớ thấy học trực tuyến nhiều ưu điểm hơn. Trường tớ đang chuyển sang học tập kết hợp. Tớ không phải đến trường nhưng vẫn học đủ. Tớ có diễn đàn thảo luận để trao đổi ý tưởng. Nhược điểm duy nhất là cần mạng nhanh." }
+        ],
+        exercises: [
+            { title: "Ex 3. Tick who mentions the following (Kim/Laura)", qs: [
+                { q: "1. Thinks that online learning isn't as good as face-to-face.", a: "Kim", opts: ["Kim", "Laura"] },
+                { q: "2. Gains the same knowledge in both ways of learning.", a: "Laura", opts: ["Kim", "Laura"] },
+                { q: "3. Has more direct conversations and discussions.", a: "Kim", opts: ["Kim", "Laura"] },
+                { q: "4. Uses emails to contact classmates.", a: "Laura", opts: ["Kim", "Laura"] },
+                { q: "5. Can pay more attention in class.", a: "Kim", opts: ["Kim", "Laura"] },
+                { q: "6. Needs to have access to high-speed Internet.", a: "Laura", opts: ["Kim", "Laura"] }
+            ]}
+        ]
+    },
+    {
+        id: "listening",
+        title: "V. Listening: Blended Learning Instructions",
+        dialogue: [
+            { c: "Teacher", en: "Welcome to our class. Today I'll give you instructions on how to prepare for a blended learning class next week. First, log in to your account on Eclass and click the 'Resources' folder. Second, read the materials, watch the videos and take notes of the main ideas. Third, go to the library, read newspaper articles or search the Internet to find more information. Then work in groups, discuss and write down your research results. Finally, email the teacher if you have any questions.", vi: "Chào mừng cả lớp. Hôm nay cô hướng dẫn cách chuẩn bị cho tiết học kết hợp tuần tới. Một, đăng nhập Eclass vào thư mục Resources. Hai, đọc tài liệu, xem video và ghi chú. Ba, tìm thêm thông tin từ thư viện/Internet. Sau đó thảo luận nhóm và viết kết quả. Cuối cùng, email cho cô nếu thắc mắc." }
+        ],
+        exercises: [
+            { title: "Ex 3. Complete the flow chart (No more than TWO words)", qs: [
+                { q: "1. Log in to your account on Eclass and click the (1) ______ folder.", a: "Resources", opts: ["Resources", "Homework", "Video"] },
+                { q: "2. Read materials, watch videos and (2) ______ of the main ideas.", a: "take notes", opts: ["take notes", "discuss", "search"] },
+                { q: "3. Go to library, read newspaper articles or search Internet to find (3) ______.", a: "more information", opts: ["more information", "data", "results"] },
+                { q: "4. Work in groups, (4) ______ and write down your research results.", a: "discuss", opts: ["discuss", "talk", "study"] },
+                { q: "5. (5) ______ the teacher if you have any questions.", a: "Email", opts: ["Email", "Call", "Meet"] }
+            ]}
+        ]
+    },
+    {
+        id: "looking_back",
+        title: "VIII. Looking Back - Vocabulary & Grammar",
+        exercises: [
+            { title: "Vocabulary Review", qs: [
+                { q: "1. I don't like ______ learning because it's hard to make friends.", a: "online", opts: ["online", "blended", "traditional", "teamwork", "connection"] },
+                { q: "2. ______ schools may not prepare us for the jobs of the future.", a: "Traditional", opts: ["Traditional", "Online", "Blended", "Teamwork", "Connection"] },
+                { q: "3. I'm taking an online course so I need a fast Internet ______.", a: "connection", opts: ["connection", "online", "blended", "traditional", "teamwork"] },
+                { q: "4. With ______ learning, students still attend face-to-face classes.", a: "blended", opts: ["blended", "online", "traditional", "teamwork", "connection"] },
+                { q: "5. Projects help us improve our ______ skills.", a: "teamwork", opts: ["teamwork", "online", "blended", "traditional", "connection"] }
+            ]},
+            { title: "Grammar: Relative Pronouns (who, which, that, whose)", qs: [
+                { q: "1. That is the teacher ______ has received an award.", a: "who", opts: ["who", "which", "whose"] },
+                { q: "2. We were invited to attend a talk show ______ is popular with teenagers.", a: "which", opts: ["which", "who", "whose"] },
+                { q: "3. Their school, ______ offers both face-to-face and online classes, is the best in the city.", a: "which", opts: ["which", "that", "whose"] },
+                { q: "4. The students ______ names are on the list will join the field trip.", a: "whose", opts: ["whose", "who", "that"] },
+                { q: "5. Have you finished the project ______ was given by our art teacher?", a: "that", opts: ["that", "who", "whose"] },
+                { q: "6. My cousin John, ______ lives in Da Nang, is coming to visit me.", a: "who", opts: ["who", "which", "whose"] }
+            ]}
+        ]
+    }
+];
+
+let currentIdx = 0;
+let showTranslation = false;
+
+function init() {
+    const nav = document.getElementById('navList');
+    unit8FullData.forEach((u, i) => {
+        nav.innerHTML += `<div class="nav-item ${i === currentIdx ? 'active' : ''}" onclick="changeSection(${i})">${u.title}</div>`;
+    });
+    renderSection(0);
+}
+
+function changeSection(i) {
+    currentIdx = i;
+    document.querySelectorAll('.nav-item').forEach((item, idx) => item.className = `nav-item ${idx === i ? 'active' : ''}`);
+    renderSection(i);
+}
+
+function renderSection(idx) {
+    const u = unit8FullData[idx];
+    const main = document.getElementById('mainArea');
+    let html = `<h1>${u.title}</h1>`;
+    
+    if (u.dialogue) {
+        html += `<div class="transcript-box"><div class="ts-header"><span><i class="fas fa-volume-up"></i> VĂN BẢN (Click câu để nghe AI đọc)</span><button class="action-btn" style="width:auto; margin:0;" onclick="playFull()">Nghe Toàn Bộ</button></div><div class="ts-body ${showTranslation ? 'show-trans' : ''}">`;
+        u.dialogue.forEach((l, i) => {
+            html += `<div class="line" id="line-${i}" onclick="speak('${l.en.replace(/'/g, "\\'")}')"><strong>${l.c}:</strong> ${l.en}<div class="vi-trans">${l.vi}</div></div>`;
+        });
+        html += `</div></div>`;
+    }
+
+    u.exercises.forEach((ex, exIdx) => {
+        html += `<div class="card"><h3>${ex.title}</h3>`;
+        ex.qs.forEach((q, qIdx) => {
+            html += `<div class="question-row" id="q-${exIdx}-${qIdx}"><div>${q.q}</div><select id="ans-${exIdx}-${qIdx}"><option value="">-- Choose --</option>${q.opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+        });
+        html += `</div>`;
+    });
+    main.innerHTML = html;
+}
+
+function toggleTranslation() { showTranslation = !showTranslation; renderSection(currentIdx); }
+
+function checkAll() {
+    unit8FullData[currentIdx].exercises.forEach((ex, exIdx) => {
+        ex.qs.forEach((q, qIdx) => {
+            const el = document.getElementById(`q-${exIdx}-${qIdx}`);
+            const val = document.getElementById(`ans-${exIdx}-${qIdx}`).value;
+            el.className = `question-row ${val === q.a ? 'correct' : 'wrong'}`;
+        });
+    });
+}
+
+function speak(text) {
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'en-US'; utt.rate = 0.95;
+    window.speechSynthesis.speak(utt);
+}
+
+async function playFull() {
+    const lines = unit8FullData[currentIdx].dialogue;
+    for (let i = 0; i < lines.length; i++) {
+        document.querySelectorAll('.line').forEach(l => l.classList.remove('speaking'));
+        const el = document.getElementById(`line-${i}`);
+        if(el) el.classList.add('speaking');
+        speak(lines[i].en);
+        await new Promise(r => setTimeout(r, 6500));
+    }
+}
+
+init();
+</script>
+</body>
+</html>
